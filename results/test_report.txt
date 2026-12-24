@@ -1,0 +1,39 @@
+{
+  "test_images": 826,
+  "threshold": 0.5,
+  "flag_caught": 607,
+  "flag_missed": 8,
+  "false_flags": 16,
+  "correct_normal": 195,
+  "sensitivity": 0.9869918699186991,
+  "specificity": 0.9241706161137441,
+  "class_accuracy": 0.8668280871670703
+}
+
+              precision    recall  f1-score   support
+
+      glioma      0.975     0.803     0.881       198
+  meningioma      0.683     0.915     0.782       200
+     notumor      0.961     0.924     0.942       211
+   pituitary      0.932     0.825     0.875       217
+
+    accuracy                          0.867       826
+   macro avg      0.888     0.867     0.870       826
+weighted avg      0.889     0.867     0.871       826
+
+Confusion matrix (rows=true)
+['glioma', 'meningioma', 'notumor', 'pituitary']
+[[159  37   0   2]
+ [  1 183   8   8]
+ [  2  11 195   3]
+ [  1  37   0 179]]
+
+Missed tumor slices:
+Tr-me_0216.jpg
+Tr-me_0218.jpg
+Tr-me_0236.jpg
+Tr-me_0257.jpg
+Tr-me_0362.jpg
+Tr-me_0584.jpg
+Tr-me_0585.jpg
+Tr-me_0586.jpg

@@ -1,0 +1,9 @@
+torch
+torchvision
+streamlit
+scikit-learn
+numpy
+pillow
+requests
+pytest
+flask

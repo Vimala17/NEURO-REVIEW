@@ -1,0 +1,8 @@
+.env
+.secret_key
+app_data.db
+Training/
+samples/
+typings/
+node_modules/
+__pycache__/

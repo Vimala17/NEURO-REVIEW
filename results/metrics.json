@@ -1,0 +1,11 @@
+{
+  "test_images": 826,
+  "threshold": 0.5,
+  "flag_caught": 607,
+  "flag_missed": 8,
+  "false_flags": 16,
+  "correct_normal": 195,
+  "sensitivity": 0.9869918699186991,
+  "specificity": 0.9241706161137441,
+  "class_accuracy": 0.8668280871670703
+}

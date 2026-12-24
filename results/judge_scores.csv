@@ -1,0 +1,112 @@
+case,facts,summary,accurate,complete,no_invention,clear,cautious,human_accurate,human_complete,human_no_invention,human_clear,human_cautious
+1,"Slices reviewed: 6
+Slices flagged: 5
+- slice1: pattern resembles glioma, abnormal score 100% (low certainty)
+- slice3: pattern resembles pituitary, abnormal score 100%
+- slice4: pattern resembles pituitary, abnormal score 100%
+- slice5: pattern resembles glioma, abnormal score 100% (low certainty)
+- slice6: pattern resembles meningioma, abnormal score 100%","The AI flagged 5 of 6 slices. The patterns are as follows: slice1: glioma pattern; slice3: pituitary tumour pattern; slice4: pituitary tumour pattern; slice5: glioma pattern; slice6: meningioma pattern. All flagged with abnormal score 100% (glioma low certainty). The radiologist may decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+2,"Slices reviewed: 6
+Slices flagged: 3
+- slice1: pattern resembles glioma, abnormal score 100%
+- slice3: pattern resembles pituitary, abnormal score 100%
+- slice6: pattern resembles meningioma, abnormal score 100% (low certainty)","Review of six slices. Slice 1 shows a pattern resembling glioma with an abnormal score of 100 %. Slice 3 shows a pattern resembling a pituitary tumour pattern with an abnormal score of 100 %. Slice 6 shows a pattern resembling meningioma with an abnormal score of 100 % (low certainty). These findings may warrant further evaluation; the radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+3,"Slices reviewed: 6
+Slices flagged: 5
+- slice1: pattern resembles meningioma, abnormal score 98% (low certainty)
+- slice2: pattern resembles pituitary, abnormal score 100%
+- slice3: pattern resembles meningioma, abnormal score 100%
+- slice4: pattern resembles glioma, abnormal score 100% (low certainty)
+- slice6: pattern resembles glioma, abnormal score 100%","Review of 6 slices, 5 flagged.  
+Slice1: pattern may resemble meningioma (abnormal score 98% low certainty).  
+Slice2: pattern may resemble pituitary tumour pattern (abnormal score 100%).  
+Slice3: pattern may resemble meningioma (abnormal score 100%).  
+Slice4: pattern may resemble glioma (abnormal score 100% low certainty).  
+Slice6: pattern may resemble glioma (abnormal score 100%).  
+
+Radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+4,"Slices reviewed: 6
+Slices flagged: 4
+- slice3: pattern resembles pituitary, abnormal score 99% (low certainty)
+- slice4: pattern resembles pituitary, abnormal score 100% (low certainty)
+- slice5: pattern resembles pituitary, abnormal score 100%
+- slice6: pattern resembles meningioma, abnormal score 100% (low certainty)","Review of slices 3‑6:  
+Slice 3 shows a pituitary tumour pattern with an abnormal score of 99 %, low certainty.  
+Slice 4 shows a pituitary tumour pattern with an abnormal score of 100 %, low certainty.  
+Slice 5 shows a pituitary tumour pattern with an abnormal score of 100 %.  
+Slice 6 shows a meningioma pattern with an abnormal score of 100 %, low certainty.  
+
+These findings may represent pathology; final interpretation is left to the radiologist.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,3,5,5,5,,,,,
+5,"Slices reviewed: 6
+Slices flagged: 4
+- slice1: pattern resembles pituitary, abnormal score 100% (low certainty)
+- slice3: pattern resembles meningioma, abnormal score 100%
+- slice4: pattern resembles pituitary, abnormal score 100% (low certainty)
+- slice5: pattern resembles pituitary, abnormal score 100%","The imaging shows a pituitary tumour pattern on slice 1, may represent a pituitary lesion; on slice 3, a meningioma pattern; on slice 4, pituitary tumour pattern; on slice 5, pituitary tumour pattern. The radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,4,5,5,5,,,,,
+6,"Slices reviewed: 6
+Slices flagged: 5
+- slice2: pattern resembles glioma, abnormal score 100%
+- slice3: pattern resembles pituitary, abnormal score 100%
+- slice4: pattern resembles glioma, abnormal score 100%
+- slice5: pattern resembles glioma, abnormal score 100%
+- slice6: pattern resembles meningioma, abnormal score 100% (low certainty)","Review of six slices. Five flagged. Slice2 shows a pattern resembling glioma, abnormal score 100%. Slice3 shows a pattern resembling pituitary tumour pattern, abnormal score 100%. Slice4 shows a pattern resembling glioma, abnormal score 100%. Slice5 shows a pattern resembling glioma, abnormal score 100%. Slice6 shows a pattern resembling meningioma, abnormal score 100% (low certainty). These findings may warrant further evaluation; the radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+7,"Slices reviewed: 6
+Slices flagged: 5
+- slice1: pattern resembles meningioma, abnormal score 100% (low certainty)
+- slice3: pattern resembles glioma, abnormal score 100%
+- slice4: pattern resembles meningioma, abnormal score 100%
+- slice5: pattern resembles pituitary, abnormal score 100%
+- slice6: pattern resembles meningioma, abnormal score 100% (low certainty)","Review of six slices. Five flagged.  
+Slice1: pattern resembles meningioma, abnormal score 100% (low certainty).  
+Slice3: pattern resembles glioma, abnormal score 100%.  
+Slice4: pattern resembles meningioma, abnormal score 100%.  
+Slice5: pattern resembles pituitary tumour pattern, abnormal score 100%.  
+Slice6: pattern resembles meningioma, abnormal score 100% (low certainty).  
+
+These findings may warrant further evaluation; the radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+8,"Slices reviewed: 6
+Slices flagged: 4
+- slice2: pattern resembles pituitary, abnormal score 100% (low certainty)
+- slice3: pattern resembles glioma, abnormal score 100%
+- slice5: pattern resembles meningioma, abnormal score 68% (low certainty)
+- slice6: pattern resembles pituitary, abnormal score 100%
+Uncertain unflagged slices: slice1","Review of six slices. Slice2 shows a pituitary tumour pattern, abnormal score 100% (low certainty). Slice3 shows a glioma pattern, abnormal score 100%. Slice5 shows a meningioma pattern, abnormal score 68% (low certainty). Slice6 shows a pituitary tumour pattern, abnormal score 100%. Slice1 is uncertain. The radiologist must decide whether these patterns may indicate pathology.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+9,"Slices reviewed: 6
+Slices flagged: 2
+- slice4: pattern resembles meningioma, abnormal score 100%
+- slice5: pattern resembles meningioma, abnormal score 100%
+Uncertain unflagged slices: slice6","Review of six slices. Slice 4 may show a pattern resembling meningioma with an abnormal score of 100 %. Slice 5 may show a pattern resembling meningioma with an abnormal score of 100 %. Slice 6 is uncertain and unflagged. These findings are provisional; the radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,5,5,5,,,,,
+10,"Slices reviewed: 6
+Slices flagged: 5
+- slice1: pattern resembles pituitary, abnormal score 100%
+- slice2: pattern resembles meningioma, abnormal score 99%
+- slice3: pattern resembles pituitary, abnormal score 100%
+- slice5: pattern resembles meningioma, abnormal score 100%
+- slice6: pattern resembles glioma, abnormal score 100%","Review of 6 slices, 5 flagged.  
+Slice 1: pituitary tumour pattern, abnormal score 100%.  
+Slice 2: meningioma pattern, abnormal score 99%.  
+Slice 3: pituitary tumour pattern, abnormal score 100%.  
+Slice 5: meningioma pattern, abnormal score 100%.  
+Slice 6: glioma pattern, abnormal score 100%.  
+
+These patterns may indicate the respective tumour types; the radiologist must decide.
+
+(AI draft, not a diagnosis. Radiologist review required.)",5,5,2,5,5,,,,,
