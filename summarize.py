@@ -35,18 +35,18 @@ def template_summary(results):
             "Please review all slices.")
 
 
-def ask_llm(prompt, model=LLM):
+def ask_llm(prompt, model=LLM, tries=6, timeout=90):
     """Groq ki prompt pampi reply teesukuntundi. Fail ayithe clear error."""
     key = os.environ.get("GROQ_API_KEY")          # key ni code lo rayam
     if not key:
         raise requests.RequestException("GROQ_API_KEY ledu. .env file chudandi.")
     error = "teliyadu"
-    for attempt in range(6):                      # max 6 sarlu try
+    for attempt in range(tries):                  # enni sarlu try cheyali
         try:
             r = requests.post(URL, headers={"Authorization": f"Bearer {key}"},
                               json={"model": model, "temperature": 0,
                                     "messages": [{"role": "user", "content": prompt}]},
-                              timeout=90)
+                              timeout=timeout)
         except (requests.ConnectionError, requests.Timeout) as e:   # internet problem
             error, wait = f"internet: {e}", 5
         else:
@@ -62,13 +62,13 @@ def ask_llm(prompt, model=LLM):
                     break
             else:                                 # 401 key tappu, 404 model ledu
                 raise requests.RequestException(f"{r.status_code}: {r.text[:300]}")
-        if attempt < 5:
+        if attempt < tries - 1:
             print(f"Groq: {wait:.0f} seconds aagi malli try ({error[:80]})")
             time.sleep(wait)
     raise requests.RequestException(error)
 
 
-def llm_summary(results):
+def llm_summary(results, tries=6, timeout=90):
     """LLM rasina summary. Error unte bayataki cheptundi."""
     prompt = ("Write a short draft note (under 120 words) for a radiologist using ONLY these facts. "
               "Mention every flagged slice by its name. "
@@ -78,7 +78,7 @@ def llm_summary(results):
               "Never call slices axial or consecutive. Say 'pituitary tumour pattern', not 'pituitary gland'. "
               "Do not add findings, locations, sizes or advice about treatment. Use cautious wording "
               "such as 'may' and say the radiologist must decide.\n\n" + facts(results))
-    return ask_llm(prompt) + "\n\n(AI draft, not a diagnosis. Radiologist review required.)"
+    return ask_llm(prompt, tries=tries, timeout=timeout) + "\n\n(AI draft, not a diagnosis. Radiologist review required.)"
 
 
 LABEL = {"glioma": "glioma", "meningioma": "meningioma", "pituitary": "pituitary tumour",
@@ -137,8 +137,8 @@ def summarize(results, use_llm=False):
     """(report, source) istundi. LLM fail ayithe note lekunda report."""
     if use_llm:
         try:
-            return detailed_report(results, llm_summary(results)), "llm"
+            return detailed_report(results, llm_summary(results, tries=1, timeout=15)), "llm"  # app lo ekkuva wait cheyakunda
         except requests.RequestException as e:
             print("Groq error:", e)
-            return detailed_report(results), "template (Groq findings)"
+            return detailed_report(results), "template (Groq dorakaledu)"
     return detailed_report(results), "template"

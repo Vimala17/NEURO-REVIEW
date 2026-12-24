@@ -52,14 +52,17 @@ function Workspace({ user, onLogout }) {
     <div className="shell">
       <aside>
         <div className="logo">🧠 NeuroReview</div>
-        <button className={page === "home" ? "nav on" : "nav"} onClick={() => setPage("home")}>📊 Dashboard</button>
-        <button className={page === "new" ? "nav on" : "nav"} onClick={() => setPage("new")}>➕ New review</button>
-        <button className={page === "history" ? "nav on" : "nav"} onClick={() => { refresh(); setPage("history"); }}>🗂 Case history</button>
+        <div className="tabs">
+          <button className={page === "home" ? "nav on" : "nav"} onClick={() => setPage("home")}>📊 Dashboard</button>
+          <button className={page === "new" ? "nav on" : "nav"} onClick={() => setPage("new")}>➕ New review</button>
+          <button className={page === "history" ? "nav on" : "nav"} onClick={() => { refresh(); setPage("history"); }}>🗂 Case history</button>
+        </div>
         <button className="nav" onClick={() => setDark(!dark)}>{dark ? "☀️ Light mode" : "🌙 Dark mode"}</button>
         <div className="who">👩‍⚕️ {user}<button className="nav" onClick={onLogout}>Log out</button></div>
       </aside>
 
       <main>
+        <div className="banner">Research prototype · Not a diagnosis · The radiologist makes the final call</div>
         {error && <p className="error">{error}</p>}
 
         {page === "home" && <Dashboard user={user} onOpen={open} onNew={() => setPage("new")} />}
@@ -71,7 +74,7 @@ function Workspace({ user, onLogout }) {
             <div className="head"><h2>Case history</h2><button className="soft" disabled={!cases.length} onClick={exportCsv}>⬇ Export CSV</button></div>
             <input className="search" placeholder="Search case ID" value={search} onChange={(e) => setSearch(e.target.value)} />
             <div className="scroll">
-              <table>
+              <table className="history">
                 <thead><tr><th>Case ID</th><th>Date</th><th>Flagged</th><th>Status</th><th /></tr></thead>
                 <tbody>
                   {cases.filter((c) => c.code.toLowerCase().includes(search.toLowerCase())).map((c) => (
@@ -117,7 +120,7 @@ function Upload({ onDone }) {
   return (
     <section className="card">
       <h2>New review</h2>
-      <label>Case ID<input value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. MRI-001" /></label>
+      <label>Case ID (no patient names)<input value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. MRI-001" /></label>
       <label className="drop"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => { e.preventDefault(); setFiles([...e.dataTransfer.files]); }}>

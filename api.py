@@ -98,6 +98,7 @@ def data_url(img):
 def analyze():
     code = request.form.get("case_code", "").strip()[:40] or time.strftime("CASE-%Y%m%d-%H%M%S")
     results, skipped = [], []
+    start = time.time()
     for f in request.files.getlist("files"):
         try:
             img = Image.open(f.stream).convert("RGB")
@@ -114,7 +115,9 @@ def analyze():
         results.append(r)
     if not results:
         return jsonify(error="No valid image files"), 400
+    model_done = time.time()
     text, source = summarize(results, request.form.get("use_llm") == "true")
+    print(f"Time: model {model_done - start:.1f}s, summary {time.time() - model_done:.1f}s")
     data = {"results": results, "summary": text, "source": source, "notes": ""}
     created = time.strftime("%Y-%m-%d %H:%M")
     _, cid = db("INSERT INTO cases(user_id,code,created,status,data) VALUES(?,?,?,?,?)",

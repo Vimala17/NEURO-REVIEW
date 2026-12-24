@@ -179,3 +179,39 @@ dd { margin: 0; text-align: right; font-weight: 800; font-size: 1.15rem; text-tr
 .probs b { text-align: right; }
 .printRow { display: flex; gap: 12px; align-items: center; margin: 10px 0; break-inside: avoid; }
 .printRow img { width: 140px; height: 140px; object-fit: contain; background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- mobile ---------- */
+.tabs { display: contents; }
+@media (max-width: 760px) {
+  input, textarea { font-size: 16px; }                  /* iPhone lo auto zoom raakunda */
+  aside { backdrop-filter: none; background: var(--card); justify-content: space-between; }
+  aside .logo { margin: 0; }
+  .who { width: 100%; justify-content: space-between; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+  .tabs .nav { font-size: .72rem; padding: 10px 2px; border-radius: 12px; }
+  main { padding: 12px 12px 96px; }
+  .card { padding: 16px; }
+  .banner { border-radius: 12px; }
+  .hero ul { display: none; }
+  .hero { margin: 10px; padding: 22px; }
+  .auth { display: block; min-height: auto; }
+  .auth-card { margin: 0 auto 20px; padding: 22px; }
+  .welcome { padding: 22px; }
+  .welcome button, .primary { width: 100%; }
+  .kpis { gap: 10px; }
+  .kpi { padding: 14px; }
+  .verdict { padding: 18px; gap: 12px; }
+  .verdict h2 { font-size: 1.15rem; }
+  .verdict .state { margin-left: 0; }
+  .result { padding: 12px; gap: 10px; }
+  .decide .chip, .actions button { flex: 1; min-height: 46px; }
+  .reportText { min-height: 320px; font-size: 16px; }
+  .history thead { display: none; }                     /* table ni cards ga */
+  .history, .history tbody, .history tr, .history td { display: block; width: 100%; }
+  .history tr { margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .history td { border: 0; padding: 3px 0; }
+  .history td:first-child { font-weight: 800; }
+  .history td:nth-child(3)::before { content: "Flagged: "; color: var(--muted); }
+}
+@media print { .tabs { display: none; } }
