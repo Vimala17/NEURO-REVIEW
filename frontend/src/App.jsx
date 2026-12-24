@@ -62,7 +62,6 @@ function Workspace({ user, onLogout }) {
       </aside>
 
       <main>
-        <div className="banner">Research prototype · Not a diagnosis · The radiologist makes the final call</div>
         {error && <p className="error">{error}</p>}
 
         {page === "home" && <Dashboard user={user} onOpen={open} onNew={() => setPage("new")} />}
