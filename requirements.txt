@@ -6,8 +6,4 @@ pillow
 requests
 pytest
 flask
-<<<<<<< HEAD
 gunicorn
-=======
-gunicorn
->>>>>>> 87d8f53 (Connect Vercel frontend to Render backend)
