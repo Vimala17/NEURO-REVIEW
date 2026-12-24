@@ -1,11 +1,17 @@
 """Flask API: login/signup, MRI analysis, case history. Run: python api.py"""
 import base64, io, json, os, secrets, sqlite3, time
 from functools import wraps
+import numpy as np
 from flask import Flask, jsonify, request, session
 from PIL import Image
 from werkzeug.security import check_password_hash, generate_password_hash
 from common import heatmap, load_model, predict
 from summarize import summarize
+
+# case time India time lo (Linux server lo matrame; Windows lo system time vaadutundi)
+if hasattr(time, "tzset"):
+    os.environ["TZ"] = "Asia/Kolkata"
+    time.tzset()
 
 DB = "app_data.db"                                # users, cases ikkada save
 
@@ -93,6 +99,15 @@ def data_url(img):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def looks_like_mri(img):
+    """Basic check: grayscale image, chuttu dark background. Idi poorthi MRI detector kaadu."""
+    a = np.array(img.resize((128, 128)), dtype=float)
+    color = (a.max(axis=2) - a.min(axis=2)).mean()
+    gray = a.mean(axis=2)
+    border = np.concatenate([gray[0], gray[-1], gray[:, 0], gray[:, -1]])
+    return color < 15 and np.median(border) < 60
+
+
 @app.post("/api/analyze")
 @login_required
 def analyze():
@@ -105,6 +120,9 @@ def analyze():
         except OSError:
             skipped.append(f.filename)
             continue
+        if not looks_like_mri(img):               # MRI laaga lekapothe model ki pampam
+            skipped.append(f.filename)
+            continue
         r = predict(model, img, threshold)
         r["name"] = f"slice{len(results) + 1}"    # LLM ki file peru pampam (privacy)
         r["file"] = f.filename
@@ -114,7 +132,7 @@ def analyze():
         r["decision"] = ""                        # doctor agree / disagree
         results.append(r)
     if not results:
-        return jsonify(error="No valid image files"), 400
+        return jsonify(error="No brain MRI slices found. Please upload MRI images."), 400
     model_done = time.time()
     text, source = summarize(results, request.form.get("use_llm") == "true")
     print(f"Time: model {model_done - start:.1f}s, summary {time.time() - model_done:.1f}s")
